@@ -1,1 +1,40 @@
 /* You can add global styles to this file, and also import other style files */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.5;
+    background-color: #0b0f19;
+    color: #f3f4f6;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    max-width: 1280px;
+    width: 100%;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding-inline: 1rem;
+}
+ 
+main {
+    flex: 1;
+    margin: 1.5rem auto;
+}
+
+p {
+    font-size: 1rem;
+    max-width: 60ch;
+}
+
+
+h1,
+h2, 
+p {
+    text-align: center;
+}
