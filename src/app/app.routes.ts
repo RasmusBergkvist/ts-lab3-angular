@@ -2,11 +2,14 @@ import { Routes } from '@angular/router';
 import { Home } from './pages/home/home';
 import { Component } from '@angular/core';
 import { About } from './pages/about/about';
+import { Convert } from './pages/convert/convert';
 
 export const routes: Routes = [
     {path: "home", component: Home},
     {path: "hem", component: Home},
     {path: "", component: Home},
+    {path: "convert", component: Convert},
+    {path: "omvandla", component: Convert},
     {path: "about", component: About},
     {path: "om", component: About}
 ];
