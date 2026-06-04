@@ -1,12 +1,35 @@
 <h2>Omvandla</h2>
 <p> Här kan du omvandla olika enheter som temperaturer celsius och fahrenheit eller längd som meter och fot (feet).</p>
 
+<section>
+    <h3>Längd</h3>
+    <label>Meter
+        <input type="number" [(ngModel)]="meter" (ngModelChange)="convertLength('m')" min="0" placeholder="Antal meter">
+    </label>
+    <br>
+    <label>Fot (feet)
+        <input type="number" [(ngModel)]="feet" (ngModelChange)="convertLength('f')" min="0"
+            placeholder="Antal fot (feet)">
+    </label>
 
-<h3>Längd</h3>
-<label>Meter
-<input type="number" [(ngModel)]="meter" (ngModelChange)="convertLength('m')" min="0" placeholder="Ange antal meter">
-</label>
-<br>
-<label>Fot (feet)
-<input type="number" [(ngModel)]="feet" (ngModelChange)="convertLength('f')" min="0" placeholder="Ange antal fot (feet)">
-</label>
+    @if(meter !== null && feet !== null) {
+    <p><strong>Resultat: </strong> {{meter}} meter = {{feet}} fot (feet)</p>
+    }
+</section>
+
+<section>
+    <h3>Temperaturer</h3>
+    <label>Celsius
+        <input type="number" [(ngModel)]="celsius" (ngModelChange)="convertTemp('c')"
+            placeholder="Antal grader i celsius">
+    </label>
+    <br>
+    <label>Fahrenheit
+        <input type="number" [(ngModel)]="fahrenheit" (ngModelChange)="convertTemp('fahr')"
+            placeholder="Antal grader i fahrenheit">
+    </label>
+        @if(celsius !== null && fahrenheit !== null) {
+    <p><strong>Resultat: </strong> {{celsius}} °C = {{fahrenheit}} °F</p>
+    }
+    
+</section>

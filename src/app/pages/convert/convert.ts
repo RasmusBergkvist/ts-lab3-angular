@@ -11,6 +11,8 @@ export class Convert {
   //Variabler
   meter: number | null = null;
   feet: number | null = null;
+  celsius: number | null = null;
+  fahrenheit: number | null = null;
 
 
   convertLength(unit: string): void {
@@ -29,4 +31,25 @@ export class Convert {
 
     }
   }
+
+  convertTemp(unit: string) {
+    if (unit === "c") {
+      if (this.celsius !== null) {
+        this.fahrenheit = Number(((this.celsius * 9/5) + 32).toFixed(2));//Två decimaler
+      } else {
+        this.fahrenheit = null;
+      }
+    } else if (unit === "fahr") {
+      if (this.fahrenheit !== null) {
+        this.celsius = Number(((this.fahrenheit - 32) * 5/9).toFixed(2));
+      } else {
+        this.celsius = null;
+      }
+
+    }
+  }
+
+
+
+
 }
