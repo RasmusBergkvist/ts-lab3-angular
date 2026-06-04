@@ -1,1 +1,12 @@
 <h2>Omvandla</h2>
+<p> Här kan du omvandla olika enheter som temperaturer celsius och fahrenheit eller längd som meter och fot (feet).</p>
+
+
+<h3>Längd</h3>
+<label>Meter
+<input type="number" [(ngModel)]="meter" (ngModelChange)="convertLength('m')" min="0" placeholder="Ange antal meter">
+</label>
+<br>
+<label>Fot (feet)
+<input type="number" [(ngModel)]="feet" (ngModelChange)="convertLength('f')" min="0" placeholder="Ange antal fot (feet)">
+</label>
