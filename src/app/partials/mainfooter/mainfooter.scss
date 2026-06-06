@@ -2,6 +2,7 @@ footer {
     display: flex;
     justify-content: center;
     gap: 1rem;
+   
 
     p {
         a{
@@ -12,5 +13,13 @@ footer {
                 text-decoration: underline;
             }
         }
+    }
+}
+
+@media screen and (max-width: 767px) {
+    footer {
+        display: flex;
+        flex-direction: column;
+        
     }
 }

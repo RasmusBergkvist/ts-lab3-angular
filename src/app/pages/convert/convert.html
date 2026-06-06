@@ -5,10 +5,10 @@
 
     <div class="radioBtn">
         <label>
-            <input type="radio" name="choice" value="length" [(ngModel)]="choice">Längd
+            <input type="radio" name="choice" value="length" [(ngModel)]="choice" (change)="resetInput()">Längd
         </label>
         <label>
-            <input type="radio" name="choice" value="temp" [(ngModel)]="choice">Temperatur
+            <input type="radio" name="choice" value="temp" [(ngModel)]="choice" (change)="resetInput()">Temperatur
         </label>
     </div>
 </section>
@@ -18,7 +18,8 @@
     <h3>Längd</h3>
 
     <label>Meter
-        <input type="number" [(ngModel)]="meter" (ngModelChange)="convertLength('m')"  placeholder="Antal meter">
+        <input type="number" [(ngModel)]="meter" (ngModelChange)="convertLength('m')"
+            placeholder="Antal meter">
     </label>
     <br>
     <label>Fot (feet)
@@ -28,7 +29,7 @@
 
     @if(errorMessage) {
     <p class="error">{{errorMessage}}</p>
-}
+    }
     @if(!errorMessage && meter !== null && feet !== null) {
     <p class="result"><strong>Resultat: </strong> {{meter}} meter = {{feet}} fot (feet)</p>
     }
@@ -47,9 +48,9 @@
         <input type="number" [(ngModel)]="fahrenheit" (ngModelChange)="convertTemp('fahr')"
             placeholder="Antal grader i fahrenheit">
     </label>
-      @if(errorMessage) {
+    @if(errorMessage) {
     <p class="error">{{errorMessage}}</p>
-      }
+    }
     @if(!errorMessage && celsius !== null && fahrenheit !== null) {
     <p class="result"><strong>Resultat: </strong> {{celsius}} °C = {{fahrenheit}} °F</p>
     }

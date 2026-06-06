@@ -90,4 +90,16 @@ export class Convert {
     }
   }
 
+  //Rensar tidigare värden vid byte av enhet via radio-knappar.
+  resetInput(): void {
+    //Rensar tidigare värden
+    this.meter = null;
+    this.feet = null;
+    this.celsius = null;
+    this.fahrenheit = null;
+
+    //Rensar tidigare felmeddelanden
+    this.errorMessage = null;
+  }
+
 }

@@ -3,6 +3,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+
 }
 
 body {
@@ -22,20 +23,23 @@ body {
     align-items: center;
     padding-inline: 1rem;
 }
- 
+
 main {
     flex: 1;
-    margin: 1.5rem auto;
+    margin-top: 1.5rem;
+    max-width: 600px;
+    width: 100%;
+
 }
 
 p {
     font-size: 1rem;
-    max-width: 60ch;
+    max-width: 70ch;
 }
 
 
 h1,
-h2, 
+h2,
 p {
     text-align: center;
 }
