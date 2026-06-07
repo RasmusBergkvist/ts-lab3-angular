@@ -1,1 +1,61 @@
-<h2>Om webbplatsen</h2>
+<section>
+    <h2>Om webbplatsen</h2>
+    <p>Denna demowebbplats är framtagen till en laboration i kursen DT208G Programmering i TypeScript. Laborationen går
+        ut
+        på att skapa en Angular-webbplats med minst tre undersidor som stylas på global- och komponentsnivå. På en av
+        sidorna ska användaren dessutom kunna omvandla enheter som längd (meter och fot) och temperatur (Celsius och
+        Fahrenheit), där databinding ska användas.</p>
+    <br>
+    <h3>Projektstart och struktur</h3>
+    <p>Inledningsvis skapades projektet med kommandot ng new. Därefter skapades
+        webbplatsens komponenter med ng generate component. För att strukturera upp komponenterna skapades katalogerna
+        pages
+        (undersidor) och partials (header och footer). I den globala routefilen (app.routes.ts) definierades sedan path
+        till
+        respektive undersida på svenska och engelska. Det skapades även en path med ** som omdirigerar användaren till
+        en
+        404-sida om felaktig url används eller om någon länk är trasig.</p>
+    <br>
+    <p>För att hindra att hela sidor ska laddas om när man
+        navigerar mellan dem importeras routerLink till respektive undersida. Detta gör att enbart innehållet från
+        komponenten laddas istället för hela sidan.</p>
+    <br>
+    <h3>Omvandla enheter</h3>
+    <p>Till sidan omvandla importeras FormsModule till komponenten för att kunna
+        använda formulär där användaren ska kunna fylla i inputfält. Detta ska ske via tvåvägs databindning vilket
+        innebär att data både kan skickas och tas emot. Inom komponentens HTML-sida skapas radioknappar som läser av
+        vilken enhet som har valts med [(ngModel)]="choice". Värdet från radioknapparna lagras i variabeln choice TypeScript.
+        Beroende på val visas respektive enhets sektion genom exempelvis
+        @ if (choice == "length"). Inputfälten lyssnar på värdet från respektive variabel i TypeScript-filen genom
+        [(ngModel)]="celsius" och (ngModelChange)="convertTemp('c')" anropar metoden convertTemp i TypeScript som
+        validerar inputfältet innan beräkningen görs. </p>
+    <br>
+    <p> Vid fel, exempelvis om man försöker använda negativa tal till måttenheter
+        eller om man anger en temperatur under den absoluta nollpunkten, skrivs ett felmeddelande ut (errorMessage)
+        genom
+        string interpolation till DOM. Vid lyckad validering
+        skrivs även interpolation för att skriva ut resultatet till användaren. För att rensa tidigare meddelanden och
+        värden så anropas TypeScript-metoden resetInput med hjälp av (change) vid ändring av enhet.</p>
+    <br>
+    <h3>Slutsats</h3>
+    <p>Att arbeta med ett ramverk som Angular har flera fördelar. Utvecklingen blir enklare genom att dela upp
+        respektive
+        undersida som komponenter med egen funktionalitet och styling. Det gör det enkelt att hitta, felsöka och
+        vidareutveckla webbplatsen. Att sedan använda globala CSS-regler minskar även redundans.</p>
+    <br>
+    <p>
+        En av de främsta fördelarna enligt mig är partials. Genom att skapa en header- och en footer-komponent blir det
+        mycket enklare att uppdatera innehållet direkt i dessa komponenter, istället för att behöva ändra det i varje
+        enskild
+        HTML-fil. En annan fördel är att man enbart importerar det som komponenten ska använda, vilket förbättrar
+        prestandan. Man får även tydliga felmeddelanden under utvecklingen om man exempelvis inte längre använder
+        något som man har importerat.
+    </p>
+    <br>
+    <p>FormsModule möjliggör även att man inte behöver hämta inputfältets värde med
+        document.getElementById().value. Interpolation är också ett smidigt sätt att skriva ut värden och meddelanden
+        till
+        DOM utan att behöva använda innerHTML. Jag tycker också att det är praktiskt att man kommer åt TypeScripts
+        värden
+        och metoder direkt i HTML-filen.</p>
+</section>

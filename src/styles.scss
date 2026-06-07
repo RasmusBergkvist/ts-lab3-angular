@@ -22,6 +22,7 @@ body {
     margin: 0 auto;
     align-items: center;
     padding-inline: 1rem;
+    margin-bottom: 1rem;
 }
 
 main {
@@ -30,6 +31,13 @@ main {
     max-width: 600px;
     width: 100%;
 
+}
+
+section {
+    gap: 1rem;
+    width: 100%;
+    padding-inline: 1rem;
+    margin-bottom: 1rem;
 }
 
 p {
